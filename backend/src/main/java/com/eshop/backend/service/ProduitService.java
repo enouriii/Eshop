@@ -1,5 +1,8 @@
 package com.eshop.backend.service;
 
+import com.eshop.backend.dto.PageDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.eshop.backend.dto.ProduitDto;
 import com.eshop.backend.entity.Categorie;
 import com.eshop.backend.entity.Produit;
@@ -9,11 +12,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.data.domain.Sort;
+import java.util.Set;
 
 import java.util.List;
 
 @Service
 public class ProduitService {
+    private static final Set<String> TRIS_AUTORISES =
+            Set.of("id", "nom", "prix", "stock", "dateCreation");
 
     private final ProduitRepository produitRepository;
     private final CategorieRepository categorieRepository;
@@ -25,8 +32,22 @@ public class ProduitService {
     }
 
     @Transactional(readOnly = true)
-    public List<ProduitDto> lister() {
-        return produitRepository.findAll().stream().map(this::versDto).toList();
+    public PageDto<ProduitDto> lister(Long categorieId, Pageable pageable) {
+        verifierTri(pageable);
+        Page<Produit> page = (categorieId == null)
+                ? produitRepository.findByActifTrue(pageable)
+                : produitRepository.findByCategorieIdAndActifTrue(categorieId, pageable);
+        return PageDto.de(page.map(this::versDto));
+    }
+
+    private void verifierTri(Pageable pageable) {
+        for (Sort.Order ordre : pageable.getSort()) {
+            if (!TRIS_AUTORISES.contains(ordre.getProperty())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                        "Critère de tri non autorisé : " + ordre.getProperty()
+                                + " (autorisés : id, nom, prix, stock, dateCreation)");
+            }
+        }
     }
 
     @Transactional(readOnly = true)

@@ -1,10 +1,14 @@
 package com.eshop.backend.controller;
 
+import com.eshop.backend.dto.PageDto;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import com.eshop.backend.dto.ProduitDto;
 import com.eshop.backend.service.ProduitService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springdoc.core.annotations.ParameterObject;
 
 import java.util.List;
 
@@ -19,8 +23,10 @@ public class ProduitController {
     }
 
     @GetMapping
-    public List<ProduitDto> lister() {
-        return produitService.lister();
+    public PageDto<ProduitDto> lister(
+            @RequestParam(required = false) Long categorieId,
+            @ParameterObject @PageableDefault(size = 12, sort = "id") Pageable pageable) {
+        return produitService.lister(categorieId, pageable);
     }
 
     @GetMapping("/{id}")
