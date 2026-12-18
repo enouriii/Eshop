@@ -1,0 +1,9 @@
+export interface PageReponse<T> {
+  contenu: T[];
+  page: number;
+  taille: number;
+  totalElements: number;
+  totalPages: number;
+  premiere: boolean;
+  derniere: boolean;
+}
