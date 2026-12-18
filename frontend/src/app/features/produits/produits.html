@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Catalogue</h1>
+  @if (!chargement() && !erreur()) {
+    <span class="text-body-secondary">{{ total() }} produit(s)</span>
+  }
+</div>
+
+@if (chargement()) {
+  <div class="text-center py-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+} @else if (erreur()) {
+  <div class="alert alert-danger d-flex align-items-center justify-content-between" role="alert">
+    <span>{{ erreur() }}</span>
+    <button type="button" class="btn btn-sm btn-outline-danger" (click)="charger()">Réessayer</button>
+  </div>
+} @else if (produits().length === 0) {
+  <div class="alert alert-info" role="status">Aucun produit pour le moment.</div>
+} @else {
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+    @for (produit of produits(); track produit.id) {
+      <div class="col">
+        <article class="card h-100 shadow-sm">
+          @if (afficherImage(produit)) {
+            <img
+              class="card-img-top produit-image"
+              [src]="produit.imageUrl"
+              [alt]="produit.nom"
+              (error)="marquerImageEnErreur(produit.id)"
+            />
+          } @else {
+            <div class="produit-image bg-body-secondary d-flex align-items-center justify-content-center">
+              Pas d'image
+            </div>
+          }
+
+          <div class="card-body d-flex flex-column">
+            <span class="badge text-bg-secondary align-self-start mb-2">{{ produit.categorieNom }}</span>
+            <h2 class="h6 card-title">{{ produit.nom }}</h2>
+            <p class="fw-bold fs-5 mt-auto mb-2">{{ produit.prix | number: '1.2-2' }} TND</p>
+            <button type="button" class="btn btn-primary" [disabled]="produit.stock === 0">
+              {{ produit.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier' }}
+            </button>
+          </div>
+        </article>
+      </div>
+    }
+  </div>
+}
