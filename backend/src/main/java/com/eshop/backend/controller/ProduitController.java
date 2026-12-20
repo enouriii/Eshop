@@ -1,16 +1,15 @@
 package com.eshop.backend.controller;
 
 import com.eshop.backend.dto.PageDto;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import com.eshop.backend.dto.ProduitDto;
 import com.eshop.backend.service.ProduitService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.*;
 import org.springdoc.core.annotations.ParameterObject;
-
-import java.util.List;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/produits")
@@ -35,17 +34,20 @@ public class ProduitController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ProduitDto creer(@Valid @RequestBody ProduitDto dto) {
         return produitService.creer(dto);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ProduitDto modifier(@PathVariable Long id, @Valid @RequestBody ProduitDto dto) {
         return produitService.modifier(id, dto);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void supprimer(@PathVariable Long id) {
         produitService.supprimer(id);

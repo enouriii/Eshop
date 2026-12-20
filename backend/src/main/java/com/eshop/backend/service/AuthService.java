@@ -82,7 +82,13 @@ public class AuthService {
         return new ConnexionResponse(token, "Bearer", jwtService.getDureeSecondes(),
                 versDto(utilisateur));
     }
-
+    @Transactional(readOnly = true)
+    public UtilisateurDto profil(String email) {
+        return utilisateurRepository.findByEmail(email)
+                .map(this::versDto)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED,
+                        "Compte introuvable"));
+    }
     private UtilisateurDto versDto(Utilisateur u) {
         return new UtilisateurDto(u.getId(), u.getNom(), u.getPrenom(),
                 u.getEmail(), u.getTelephone(), u.getRole());

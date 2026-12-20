@@ -28,3 +28,8 @@ app:
   jwt:
     secret: ${JWT_SECRET}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+  admin:
+    email: ${ADMIN_EMAIL:admin@eshop.local}
+    password: ${ADMIN_PASSWORD:}
+    nom: ${ADMIN_NOM:Administrateur}
+    prenom: ${ADMIN_PRENOM:eShop}
