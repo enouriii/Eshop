@@ -30,11 +30,23 @@
                aria-label="Rechercher un produit" />
       </form>
 
-      <div class="d-flex gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
         <a class="btn btn-outline-secondary" routerLink="/panier" (click)="fermerMenu()">
           Panier <span class="badge text-bg-primary">0</span>
         </a>
-        <a class="btn btn-primary" routerLink="/connexion" (click)="fermerMenu()">Connexion</a>
+
+        @if (auth.estConnecte()) {
+          <span class="navbar-text d-flex align-items-center gap-2 py-0">
+            <span>{{ nomAffiche() }}</span>
+            <span class="badge text-bg-secondary">{{ libelleRole() }}</span>
+          </span>
+          <button type="button" class="btn btn-outline-danger" (click)="deconnecter()">
+            Déconnexion
+          </button>
+        } @else {
+          <a class="btn btn-outline-primary" routerLink="/inscription" (click)="fermerMenu()">Inscription</a>
+          <a class="btn btn-primary" routerLink="/connexion" (click)="fermerMenu()">Connexion</a>
+        }
       </div>
     </div>
   </div>

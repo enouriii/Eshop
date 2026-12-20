@@ -1,0 +1,91 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-10 col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4">Créer un compte</h1>
+
+        @if (erreur()) {
+          <div class="alert alert-danger" role="alert">{{ erreur() }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="nom" class="form-label">Nom</label>
+              <input id="nom" type="text" class="form-control" formControlName="nom"
+                     autocomplete="family-name" [class.is-invalid]="message(form.controls.nom)" />
+              @if (message(form.controls.nom); as texte) {
+                <div class="invalid-feedback">{{ texte }}</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="prenom" class="form-label">Prénom</label>
+              <input id="prenom" type="text" class="form-control" formControlName="prenom"
+                     autocomplete="given-name" [class.is-invalid]="message(form.controls.prenom)" />
+              @if (message(form.controls.prenom); as texte) {
+                <div class="invalid-feedback">{{ texte }}</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label for="email" class="form-label">E-mail</label>
+              <input id="email" type="email" class="form-control" formControlName="email"
+                     autocomplete="email" [class.is-invalid]="message(form.controls.email)" />
+              @if (message(form.controls.email); as texte) {
+                <div class="invalid-feedback">{{ texte }}</div>
+              }
+            </div>
+
+            <div class="col-12">
+              <label for="telephone" class="form-label">
+                Téléphone <span class="text-body-secondary">(facultatif)</span>
+              </label>
+              <input id="telephone" type="tel" class="form-control" formControlName="telephone"
+                     autocomplete="tel"
+                     [class.is-invalid]="message(form.controls.telephone, { pattern: 'Numéro de téléphone invalide' })" />
+              @if (message(form.controls.telephone, { pattern: 'Numéro de téléphone invalide' }); as texte) {
+                <div class="invalid-feedback">{{ texte }}</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="motDePasse" class="form-label">Mot de passe</label>
+              <input id="motDePasse" type="password" class="form-control" formControlName="motDePasse"
+                     autocomplete="new-password"
+                     [class.is-invalid]="message(form.controls.motDePasse, { pattern: 'Au moins une lettre et un chiffre' })" />
+              @if (message(form.controls.motDePasse, { pattern: 'Au moins une lettre et un chiffre' }); as texte) {
+                <div class="invalid-feedback">{{ texte }}</div>
+              } @else {
+                <div class="form-text">8 caractères minimum, avec au moins une lettre et un chiffre.</div>
+              }
+            </div>
+
+            <div class="col-md-6">
+              <label for="confirmation" class="form-label">Confirmer le mot de passe</label>
+              <input id="confirmation" type="password" class="form-control" formControlName="confirmation"
+                     autocomplete="new-password"
+                     [class.is-invalid]="message(form.controls.confirmation) || confirmationDifferente()" />
+              @if (message(form.controls.confirmation); as texte) {
+                <div class="invalid-feedback">{{ texte }}</div>
+              } @else if (confirmationDifferente()) {
+                <div class="invalid-feedback">Les mots de passe ne correspondent pas</div>
+              }
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 mt-4" [disabled]="enCours()">
+            @if (enCours()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            }
+            Créer mon compte
+          </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+          Déjà inscrit ? <a routerLink="/connexion">Se connecter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

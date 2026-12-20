@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4">Connexion</h1>
+
+        @if (sessionExpiree) {
+          <div class="alert alert-warning" role="alert">
+            Votre session a expiré. Veuillez vous reconnecter.
+          </div>
+        }
+        @if (erreur()) {
+          <div class="alert alert-danger" role="alert">{{ erreur() }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input
+              id="email"
+              type="email"
+              class="form-control"
+              formControlName="email"
+              autocomplete="email"
+              [class.is-invalid]="message(form.controls.email)"
+            />
+            @if (message(form.controls.email); as texte) {
+              <div class="invalid-feedback">{{ texte }}</div>
+            }
+          </div>
+
+          <div class="mb-4">
+            <label for="motDePasse" class="form-label">Mot de passe</label>
+            <input
+              id="motDePasse"
+              type="password"
+              class="form-control"
+              formControlName="motDePasse"
+              autocomplete="current-password"
+              [class.is-invalid]="message(form.controls.motDePasse)"
+            />
+            @if (message(form.controls.motDePasse); as texte) {
+              <div class="invalid-feedback">{{ texte }}</div>
+            }
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="enCours()">
+            @if (enCours()) {
+              <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            }
+            Se connecter
+          </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+          Pas encore de compte ? <a routerLink="/inscription">Créer un compte</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
