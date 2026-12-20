@@ -1,5 +1,7 @@
 package com.eshop.backend.controller;
 
+import com.eshop.backend.dto.ConnexionRequest;
+import com.eshop.backend.dto.ConnexionResponse;
 import com.eshop.backend.dto.InscriptionRequest;
 import com.eshop.backend.dto.UtilisateurDto;
 import com.eshop.backend.service.AuthService;
@@ -25,5 +27,10 @@ public class AuthController {
     @ResponseStatus(HttpStatus.CREATED)
     public UtilisateurDto inscrire(@Valid @RequestBody InscriptionRequest requete) {
         return authService.inscrire(requete);
+    }
+
+    @PostMapping("/login")
+    public ConnexionResponse connecter(@Valid @RequestBody ConnexionRequest requete) {
+        return authService.connecter(requete);
     }
 }

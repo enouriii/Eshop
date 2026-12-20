@@ -2,7 +2,9 @@ package com.eshop.backend.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -18,7 +20,13 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    // PROVISOIRE : tout est ouvert. Sera remplacé par l'authentification JWT et les rôles.
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration)
+            throws Exception {
+        return configuration.getAuthenticationManager();
+    }
+
+    // PROVISOIRE : tout est ouvert. Sera remplacé par le filtre JWT et les règles par rôle.
     @Bean
     public SecurityFilterChain filtresDeSecurite(HttpSecurity http) throws Exception {
         http
