@@ -15,6 +15,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 import java.time.Instant;
 import java.util.LinkedHashMap;
@@ -83,8 +88,23 @@ public class GestionnaireErreurs {
         return reponse(HttpStatus.CONFLICT,
                 "Opération refusée : elle viole une contrainte de la base de données", req, Map.of());
     }
+    // Droits insuffisants (par exemple avec @PreAuthorize) : 401 si anonyme, 403 sinon
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErreurApi> accesRefuse(AccessDeniedException ex, HttpServletRequest req) {
+        Authentication authentification = SecurityContextHolder.getContext().getAuthentication();
+        boolean anonyme = authentification == null
+                || authentification instanceof AnonymousAuthenticationToken;
+        return anonyme
+                ? reponse(HttpStatus.UNAUTHORIZED, "Authentification requise", req, Map.of())
+                : reponse(HttpStatus.FORBIDDEN, "Accès refusé : droits insuffisants", req, Map.of());
+    }
 
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErreurApi> nonAuthentifie(AuthenticationException ex, HttpServletRequest req) {
+        return reponse(HttpStatus.UNAUTHORIZED, "Authentification requise", req, Map.of());
+    }
     // Tout le reste : bug de notre côté. On cache les détails au client.
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErreurApi> erreurInterne(Exception ex, HttpServletRequest req) {
         log.error("Erreur interne sur {}", req.getRequestURI(), ex);
