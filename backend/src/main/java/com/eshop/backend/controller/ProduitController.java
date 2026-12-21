@@ -2,6 +2,7 @@ package com.eshop.backend.controller;
 
 import com.eshop.backend.dto.PageDto;
 import com.eshop.backend.dto.ProduitDto;
+import com.eshop.backend.dto.ProduitFiltre;
 import com.eshop.backend.service.ProduitService;
 import jakarta.validation.Valid;
 import org.springdoc.core.annotations.ParameterObject;
@@ -10,6 +11,8 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/produits")
@@ -23,9 +26,12 @@ public class ProduitController {
 
     @GetMapping
     public PageDto<ProduitDto> lister(
+            @RequestParam(required = false) String q,
             @RequestParam(required = false) Long categorieId,
+            @RequestParam(required = false) BigDecimal prixMin,
+            @RequestParam(required = false) BigDecimal prixMax,
             @ParameterObject @PageableDefault(size = 12, sort = "id") Pageable pageable) {
-        return produitService.lister(categorieId, pageable);
+        return produitService.rechercher(new ProduitFiltre(q, categorieId, prixMin, prixMax), pageable);
     }
 
     @GetMapping("/{id}")
