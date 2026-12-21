@@ -19,21 +19,46 @@
           <a class="nav-link" routerLink="/" routerLinkActive="active"
              [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">Accueil</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/produits" routerLinkActive="active"
-             (click)="fermerMenu()">Produits</a>
-        </li>
+
+        @if (!auth.estLivreur()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/produits" routerLinkActive="active"
+               (click)="fermerMenu()">Produits</a>
+          </li>
+        }
+        @if (auth.estClient()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/mes-commandes" routerLinkActive="active"
+               (click)="fermerMenu()">Mes commandes</a>
+          </li>
+        }
+        @if (auth.estAdmin()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin" routerLinkActive="active"
+               (click)="fermerMenu()">Administration</a>
+          </li>
+        }
+        @if (auth.estLivreur()) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/livreur" routerLinkActive="active"
+               (click)="fermerMenu()">Mes livraisons</a>
+          </li>
+        }
       </ul>
 
-      <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search" (submit)="$event.preventDefault()">
-        <input class="form-control" type="search" placeholder="Rechercher un produit"
-               aria-label="Rechercher un produit" />
-      </form>
+      @if (peutAcheter()) {
+        <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search" (submit)="$event.preventDefault()">
+          <input class="form-control" type="search" placeholder="Rechercher un produit"
+                 aria-label="Rechercher un produit" />
+        </form>
+      }
 
       <div class="d-flex flex-wrap align-items-center gap-2">
-        <a class="btn btn-outline-secondary" routerLink="/panier" (click)="fermerMenu()">
-          Panier <span class="badge text-bg-primary">0</span>
-        </a>
+        @if (peutAcheter()) {
+          <a class="btn btn-outline-secondary" routerLink="/panier" (click)="fermerMenu()">
+            Panier <span class="badge text-bg-primary">0</span>
+          </a>
+        }
 
         @if (auth.estConnecte()) {
           <span class="navbar-text d-flex align-items-center gap-2 py-0">

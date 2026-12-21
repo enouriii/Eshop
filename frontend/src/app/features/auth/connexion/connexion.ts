@@ -53,9 +53,19 @@ export class Connexion {
     });
   }
 
-  // Page demandée avant la connexion (utilisée par les gardes de routes) ; on refuse les adresses externes
+    // Page demandée avant la connexion (adresses externes refusées), sinon l'espace du rôle
   private destination(): string {
     const cible = this.route.snapshot.queryParamMap.get('returnUrl');
-    return cible && cible.startsWith('/') && !cible.startsWith('//') ? cible : '/';
+    if (cible && cible.startsWith('/') && !cible.startsWith('//')) {
+      return cible;
+    }
+    switch (this.auth.role()) {
+      case 'ADMIN':
+        return '/admin';
+      case 'LIVREUR':
+        return '/livreur';
+      default:
+        return '/';
+    }
   }
 }

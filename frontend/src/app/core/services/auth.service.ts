@@ -46,6 +46,7 @@ export class AuthService {
   private readonly url = `${API_URL}/auth`;
 
   private minuteur: ReturnType<typeof setTimeout> | null = null;
+  private redirectionEnCours = false;
 
   private readonly jeton = signal<string | null>(null);
   readonly utilisateur = signal<Utilisateur | null>(null);
@@ -65,7 +66,7 @@ export class AuthService {
     this.restaurerSession();
   }
 
-  /** Jeton à envoyer dans l'en-tête Authorization (utilisé par l'intercepteur, à l'étape suivante). */
+  /** Jeton à envoyer dans l'en-tête Authorization (lu par l'intercepteur). */
   get token(): string | null {
     return this.jeton();
   }
@@ -85,14 +86,22 @@ export class AuthService {
     this.router.navigateByUrl('/');
   }
 
-  /** Vrai si un jeton est présent ET non expiré (utile pour les gardes de routes). */
+  /** Vrai si un jeton est présent ET non expiré. Aucun effet de bord. */
   sessionValide(): boolean {
     const claims = this.claims();
-    if (!claims || estExpire(claims)) {
-      if (claims) this.expirer();
-      return false;
-    }
-    return true;
+    return claims !== null && !estExpire(claims);
+  }
+
+  /** Efface la session sans naviguer (utilisé par les gardes de routes). */
+  terminerSession(): void {
+    this.fermerSession();
+  }
+
+  /** Appelé par l'intercepteur quand le serveur répond 401. */
+  gererNonAutorise(urlCourante: string): void {
+    const avaitUneSession = this.estConnecte();
+    this.fermerSession();
+    this.redirigerVersConnexion(urlCourante, avaitUneSession);
   }
 
   private ouvrirSession(reponse: ConnexionReponse): void {
@@ -142,12 +151,22 @@ export class AuthService {
   private programmerExpiration(claims: JwtClaims): void {
     this.annulerMinuteur();
     const reste = claims.exp * 1000 - Date.now();
-    if (reste <= 0) {
-      this.expirer();
-      return;
+    // setTimeout est limité à ~24 jours : si besoin, on re-vérifie à l'échéance
+    this.minuteur = setTimeout(
+      () => this.verifierExpiration(),
+      Math.min(Math.max(reste, 0), 2_000_000_000),
+    );
+  }
+
+  private verifierExpiration(): void {
+    const claims = this.claims();
+    if (!claims) return;
+    if (estExpire(claims)) {
+      this.fermerSession();
+      this.redirigerVersConnexion(this.router.url, true);
+    } else {
+      this.programmerExpiration(claims);
     }
-    // setTimeout est limité à ~24 jours : on re-vérifie à l'échéance
-    this.minuteur = setTimeout(() => this.sessionValide(), Math.min(reste, 2_000_000_000));
   }
 
   private annulerMinuteur(): void {
@@ -157,8 +176,15 @@ export class AuthService {
     }
   }
 
-  private expirer(): void {
-    this.fermerSession();
-    this.router.navigate(['/connexion'], { queryParams: { session: 'expiree' } });
+  private redirigerVersConnexion(urlCourante: string, sessionExpiree: boolean): void {
+    if (urlCourante.startsWith('/connexion') || this.redirectionEnCours) return;
+
+    this.redirectionEnCours = true;
+    const queryParams: Record<string, string> = { returnUrl: urlCourante };
+    if (sessionExpiree) queryParams['session'] = 'expiree';
+
+    this.router
+      .navigate(['/connexion'], { queryParams })
+      .finally(() => (this.redirectionEnCours = false));
   }
 }

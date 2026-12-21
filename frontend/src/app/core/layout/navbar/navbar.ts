@@ -20,6 +20,9 @@ export class Navbar {
 
   menuOuvert = signal(false);
 
+  // Visiteurs et clients peuvent acheter ; administrateur et livreur n'ont ni panier ni recherche
+  peutAcheter = computed(() => !this.auth.estAdmin() && !this.auth.estLivreur());
+
   nomAffiche = computed(
     () => this.auth.utilisateur()?.prenom ?? this.auth.claims()?.sub ?? '',
   );
