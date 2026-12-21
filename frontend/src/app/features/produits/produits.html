@@ -38,9 +38,11 @@
 
           <div class="card-body d-flex flex-column">
             <span class="badge text-bg-secondary align-self-start mb-2">{{ produit.categorieNom }}</span>
-            <h2 class="h6 card-title">{{ produit.nom }}</h2>
+            <h2 class="h6 card-title">
+              <a class="text-reset text-decoration-none stretched-link" [routerLink]="['/produits', produit.id]">{{ produit.nom }}</a>
+            </h2>
             <p class="fw-bold fs-5 mt-auto mb-2">{{ produit.prix | number: '1.2-2' }} TND</p>
-            <button type="button" class="btn btn-primary" [disabled]="produit.stock === 0">
+            <button type="button" class="btn btn-primary position-relative" [disabled]="produit.stock === 0">
               {{ produit.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier' }}
             </button>
           </div>

@@ -2,12 +2,14 @@ import { DecimalPipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Produit } from '../../core/models/produit.model';
 import { ProduitService } from '../../core/services/produit.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-produits',
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './produits.html',
   styleUrl: './produits.css',
+    
 })
 export class Produits implements OnInit {
   private readonly produitService = inject(ProduitService);
