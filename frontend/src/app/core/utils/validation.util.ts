@@ -13,6 +13,7 @@ export function messageValidation(
   if (erreurs['email']) return 'L’adresse e-mail n’est pas valide';
   if (erreurs['minlength']) return `Minimum ${erreurs['minlength'].requiredLength} caractères`;
   if (erreurs['maxlength']) return `Maximum ${erreurs['maxlength'].requiredLength} caractères`;
+  if (erreurs['min']) return 'Le montant ne peut pas être négatif';
   if (erreurs['pattern']) return personnalises['pattern'] ?? 'Format invalide';
   return null;
 }

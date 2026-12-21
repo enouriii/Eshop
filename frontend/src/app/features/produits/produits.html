@@ -1,9 +1,105 @@
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <h1 class="h3 mb-0">Catalogue</h1>
-  @if (!chargement() && !erreur()) {
-    <span class="text-body-secondary">{{ total() }} produit(s)</span>
+<h1 class="h3 mb-3">Catalogue</h1>
+
+<form [formGroup]="form" (ngSubmit)="appliquer()" novalidate class="card card-body shadow-sm mb-4">
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <label for="q" class="form-label">Rechercher</label>
+      <input
+        id="q"
+        type="search"
+        class="form-control"
+        formControlName="q"
+        [attr.maxlength]="longueurMax"
+        placeholder="Nom ou description d'un produit"
+        autocomplete="off"
+        [class.is-invalid]="message(form.controls.q)"
+      />
+      @if (message(form.controls.q); as texte) {
+        <div class="invalid-feedback">{{ texte }}</div>
+      }
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <label for="categorie" class="form-label">Catégorie</label>
+      <select id="categorie" class="form-select" formControlName="categorieId">
+        <option [ngValue]="null">Toutes les catégories</option>
+        @for (categorie of categories(); track categorie.id) {
+          <option [ngValue]="categorie.id">{{ categorie.nom }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <label for="tri" class="form-label">Trier par</label>
+      <select id="tri" class="form-select" formControlName="tri">
+        @for (tri of tris; track tri.valeur) {
+          <option [value]="tri.valeur">{{ tri.libelle }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-3 col-lg-2">
+      <label for="prixMin" class="form-label">Prix min (TND)</label>
+      <input
+        id="prixMin"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="0.01"
+        class="form-control"
+        formControlName="prixMin"
+        [class.is-invalid]="message(form.controls.prixMin)"
+      />
+      @if (message(form.controls.prixMin); as texte) {
+        <div class="invalid-feedback">{{ texte }}</div>
+      }
+    </div>
+
+    <div class="col-6 col-md-3 col-lg-2">
+      <label for="prixMax" class="form-label">Prix max (TND)</label>
+      <input
+        id="prixMax"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        step="0.01"
+        class="form-control"
+        formControlName="prixMax"
+        [class.is-invalid]="message(form.controls.prixMax)"
+      />
+      @if (message(form.controls.prixMax); as texte) {
+        <div class="invalid-feedback">{{ texte }}</div>
+      }
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-8 d-flex align-items-end justify-content-md-end gap-2">
+      <button type="submit" class="btn btn-primary">Rechercher</button>
+      @if (modifie()) {
+        <button type="button" class="btn btn-outline-secondary" (click)="reinitialiser()">
+          Réinitialiser
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (form.hasError('prixIncoherents') && (form.controls.prixMin.touched || form.controls.prixMax.touched)) {
+    <div class="text-danger small mt-2" role="alert">
+      Le prix minimum ne peut pas dépasser le prix maximum
+    </div>
   }
-</div>
+</form>
+
+<p class="text-body-secondary mb-3" aria-live="polite">
+  @if (!chargement() && !erreur()) {
+    {{ total() }} produit(s)
+    @if (criteres().q) {
+      pour « {{ criteres().q }} »
+    }
+    @if (totalPages() > 1) {
+      · page {{ criteres().page + 1 }} sur {{ totalPages() }}
+    }
+  }
+</p>
 
 @if (chargement()) {
   <div class="text-center py-5">
@@ -14,10 +110,22 @@
 } @else if (erreur()) {
   <div class="alert alert-danger d-flex align-items-center justify-content-between" role="alert">
     <span>{{ erreur() }}</span>
-    <button type="button" class="btn btn-sm btn-outline-danger" (click)="charger()">Réessayer</button>
+    <button type="button" class="btn btn-sm btn-outline-danger" (click)="reessayer()">Réessayer</button>
   </div>
 } @else if (produits().length === 0) {
-  <div class="alert alert-info" role="status">Aucun produit pour le moment.</div>
+  <div class="text-center py-5" role="status">
+    <h2 class="h5">Aucun résultat</h2>
+    @if (rechercheActive()) {
+      <p class="text-body-secondary">
+        Aucun produit ne correspond à votre recherche. Essayez d'autres mots-clés ou élargissez les filtres.
+      </p>
+      <button type="button" class="btn btn-primary" (click)="reinitialiser()">
+        Réinitialiser les filtres
+      </button>
+    } @else {
+      <p class="text-body-secondary">Aucun produit n'est disponible pour le moment.</p>
+    }
+  </div>
 } @else {
   <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
     @for (produit of produits(); track produit.id) {
@@ -50,4 +158,10 @@
       </div>
     }
   </div>
+
+  @if (totalPages() > 1) {
+    <div class="mt-4">
+      <app-pagination [page]="criteres().page" [totalPages]="totalPages()" (pageChange)="aller($event)" />
+    </div>
+  }
 }

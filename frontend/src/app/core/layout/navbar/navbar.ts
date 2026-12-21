@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Role } from '../../models/auth.model';
 import { AuthService } from '../../services/auth.service';
 
@@ -17,6 +17,7 @@ const LIBELLES_ROLE: Record<Role, string> = {
 })
 export class Navbar {
   protected readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   menuOuvert = signal(false);
 
@@ -37,6 +38,14 @@ export class Navbar {
 
   fermerMenu() {
     this.menuOuvert.set(false);
+  }
+
+  rechercher(evenement: Event, champ: HTMLInputElement) {
+    evenement.preventDefault();
+    const q = champ.value.trim();
+    this.fermerMenu();
+    this.router.navigate(['/produits'], { queryParams: q ? { q } : {} });
+    champ.value = '';
   }
 
   deconnecter() {

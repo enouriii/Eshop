@@ -1,0 +1,33 @@
+<nav aria-label="Pagination du catalogue">
+  <ul class="pagination justify-content-center flex-wrap mb-0">
+    <li class="page-item" [class.disabled]="!aPrecedente()">
+      <button type="button" class="page-link" [disabled]="!aPrecedente()" (click)="aller(page() - 1)">
+        Précédent
+      </button>
+    </li>
+
+    @for (p of pages(); track $index) {
+      @if (p === null) {
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      } @else {
+        <li class="page-item" [class.active]="p === page()">
+          <button
+            type="button"
+            class="page-link"
+            [attr.aria-label]="'Page ' + (p + 1)"
+            [attr.aria-current]="p === page() ? 'page' : null"
+            (click)="aller(p)"
+          >
+            {{ p + 1 }}
+          </button>
+        </li>
+      }
+    }
+
+    <li class="page-item" [class.disabled]="!aSuivante()">
+      <button type="button" class="page-link" [disabled]="!aSuivante()" (click)="aller(page() + 1)">
+        Suivant
+      </button>
+    </li>
+  </ul>
+</nav>
