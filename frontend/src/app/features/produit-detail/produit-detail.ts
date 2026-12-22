@@ -7,6 +7,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BehaviorSubject, Observable, catchError, combineLatest, map, of, switchMap, tap } from 'rxjs';
 import { Produit } from '../../core/models/produit.model';
 import { ProduitService } from '../../core/services/produit.service';
+import { urlImage } from '../../core/utils/image.util';
 
 type Etat = 'chargement' | 'ok' | 'introuvable' | 'erreur';
 type Resultat = { etat: 'ok'; produit: Produit } | { etat: 'introuvable' | 'erreur' };
@@ -31,8 +32,9 @@ export class ProduitDetail {
   imageEnErreur = signal(false);
 
   stockMax = computed(() => Math.min(this.produit()?.stock ?? 0, QUANTITE_MAX));
-  afficherImage = computed(() => !!this.produit()?.imageUrl && !this.imageEnErreur());
-
+  sourceImage = computed(() =>
+    this.imageEnErreur() ? null : urlImage(this.produit()?.imageUrl),
+  );
   stockLibelle = computed(() => {
     const stock = this.produit()?.stock ?? 0;
     if (stock === 0) return 'Rupture de stock';

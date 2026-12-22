@@ -33,3 +33,5 @@ app:
     password: ${ADMIN_PASSWORD:}
     nom: ${ADMIN_NOM:Administrateur}
     prenom: ${ADMIN_PRENOM:eShop}
+  seed:
+    enabled: ${SEED_ENABLED:true}

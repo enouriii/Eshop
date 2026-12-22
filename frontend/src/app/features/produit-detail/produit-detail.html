@@ -40,10 +40,10 @@
     @if (produit(); as p) {
       <div class="row g-4">
         <div class="col-12 col-md-6">
-          @if (afficherImage()) {
+          @if (sourceImage(); as source) {
             <img
               class="img-fluid rounded border produit-image"
-              [src]="p.imageUrl"
+              [src]="source"
               [alt]="p.nom"
               (error)="marquerImageEnErreur()"
             />

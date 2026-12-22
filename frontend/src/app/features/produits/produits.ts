@@ -18,6 +18,7 @@ import { ProduitService } from '../../core/services/produit.service';
 import { messageDepuisErreur } from '../../core/utils/erreurs.util';
 import { messageValidation } from '../../core/utils/validation.util';
 import { Pagination } from '../../shared/pagination/pagination';
+import { urlImage } from '../../core/utils/image.util';
 
 const TRIS = [
   { valeur: 'id,desc', libelle: 'Nouveautés' },
@@ -220,8 +221,8 @@ export class Produits {
     this.relance.next();
   }
 
-  afficherImage(produit: Produit): boolean {
-    return !!produit.imageUrl && !this.imagesEnErreur().includes(produit.id);
+  sourceImage(produit: Produit): string | null {
+    return this.imagesEnErreur().includes(produit.id) ? null : urlImage(produit.imageUrl);
   }
 
   marquerImageEnErreur(id: number): void {

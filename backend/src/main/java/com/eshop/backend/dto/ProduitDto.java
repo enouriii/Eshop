@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
+import jakarta.validation.constraints.Pattern;
 
 public record ProduitDto(
         Long id,
@@ -29,6 +30,8 @@ public record ProduitDto(
         Integer stock,
 
         @Size(max = 500, message = "L'adresse de l'image ne doit pas dépasser 500 caractères")
+        @Pattern(regexp = "^(https?://\\S+|/images/produits/[A-Za-z0-9._-]+)?$",
+                message = "L'image doit être une adresse http(s) ou un fichier du dossier /images/produits/")
         String imageUrl,
 
         Boolean actif,

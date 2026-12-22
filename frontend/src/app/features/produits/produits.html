@@ -131,11 +131,12 @@
     @for (produit of produits(); track produit.id) {
       <div class="col">
         <article class="card h-100 shadow-sm">
-          @if (afficherImage(produit)) {
+          @if (sourceImage(produit); as source) {
             <img
               class="card-img-top produit-image"
-              [src]="produit.imageUrl"
+              [src]="source"
               [alt]="produit.nom"
+              loading="lazy"
               (error)="marquerImageEnErreur(produit.id)"
             />
           } @else {
