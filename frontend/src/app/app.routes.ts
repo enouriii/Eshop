@@ -7,6 +7,7 @@ import { MesCommandes } from './features/client/mes-commandes/mes-commandes';
 import { AccesRefuse } from './features/erreurs/acces-refuse/acces-refuse';
 import { Home } from './features/home/home';
 import { LivreurAccueil } from './features/livreur/livreur-accueil/livreur-accueil';
+import { Panier } from './features/panier/panier';
 import { Produits } from './features/produits/produits';
 import { ProduitDetail } from './features/produit-detail/produit-detail';
 
@@ -14,6 +15,7 @@ export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
   { path: 'produits', component: Produits, title: 'Catalogue · eShop' },
   { path: 'produits/:id', component: ProduitDetail, title: 'Produit · eShop' },
+  { path: 'panier', component: Panier, title: 'Mon panier · eShop' },
   { path: 'connexion', component: Connexion, title: 'Connexion · eShop' },
   { path: 'inscription', component: Inscription, title: 'Inscription · eShop' },
 

@@ -82,11 +82,24 @@
             </div>
           }
 
-          <button type="button" class="btn btn-primary btn-lg w-100" disabled>
-            {{ p.stock === 0 ? 'Rupture de stock' : 'Ajouter au panier' }}
+          <button
+            type="button"
+            class="btn btn-primary btn-lg w-100"
+            [disabled]="p.stock === 0 || stockMax() === 0"
+            (click)="ajouterAuPanier()"
+          >
+            {{
+              p.stock === 0
+                ? 'Rupture de stock'
+                : stockMax() === 0
+                  ? 'Stock déjà dans le panier'
+                  : 'Ajouter au panier'
+            }}
           </button>
-          @if (p.stock > 0) {
-            <p class="form-text mt-2">L'ajout au panier sera disponible à une prochaine étape.</p>
+          @if (ajoutReussi()) {
+            <p class="text-success mt-2" role="status">Produit ajouté au panier.</p>
+          } @else if (p.stock > 0 && stockMax() === 0) {
+            <p class="form-text mt-2">La quantité disponible est déjà dans votre panier.</p>
           }
         </div>
       </div>
