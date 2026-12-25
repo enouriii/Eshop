@@ -104,7 +104,11 @@ public class GestionnaireErreurs {
         return reponse(HttpStatus.UNAUTHORIZED, "Authentification requise", req, Map.of());
     }
     // Tout le reste : bug de notre côté. On cache les détails au client.
-
+    // Stock insuffisant ou produit indisponible : 409 avec le détail par produit
+    @ExceptionHandler(StockInsuffisantException.class)
+    public ResponseEntity<ErreurApi> stockInsuffisant(StockInsuffisantException ex, HttpServletRequest req) {
+        return reponse(HttpStatus.CONFLICT, ex.getMessage(), req, ex.getDetails());
+    }
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErreurApi> erreurInterne(Exception ex, HttpServletRequest req) {
         log.error("Erreur interne sur {}", req.getRequestURI(), ex);
