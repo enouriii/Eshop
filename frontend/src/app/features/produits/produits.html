@@ -139,7 +139,9 @@
               loading="lazy"
               (error)="marquerImageEnErreur(produit.id)"
             />
-          } @else {
+            <span class="position-relative z-2">
+              <app-bouton-favori [produitId]="produit.id" />
+  </span>          } @else {
             <div class="produit-image bg-body-secondary d-flex align-items-center justify-content-center">
               Pas d'image
             </div>

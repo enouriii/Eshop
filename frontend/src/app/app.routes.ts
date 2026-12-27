@@ -16,6 +16,7 @@ import { Paiement } from './features/paiement/paiement';
 import { Commandes } from './features/client/commandes/commandes';
 import { CommandeDetail } from './features/client/commande-detail/commande-detail';
 import { Adresses } from './features/client/adresses/adresses';
+import { Favoris } from './features/client/favoris/favoris';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -37,5 +38,6 @@ export const routes: Routes = [
   { path: 'mes-commandes', component: Commandes, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'mes-commandes/:id', component: CommandeDetail, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'mes-adresses', component: Adresses, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'mes-favoris', component: Favoris, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: '**', redirectTo: '' },
 ];

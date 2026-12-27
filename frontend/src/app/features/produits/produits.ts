@@ -19,6 +19,8 @@ import { messageDepuisErreur } from '../../core/utils/erreurs.util';
 import { messageValidation } from '../../core/utils/validation.util';
 import { Pagination } from '../../shared/pagination/pagination';
 import { urlImage } from '../../core/utils/image.util';
+import { BoutonFavori } from '../../shared/bouton-favori/bouton-favori';
+
 
 const TRIS = [
   { valeur: 'id,desc', libelle: 'Nouveautés' },
@@ -84,7 +86,7 @@ const prixCoherents: ValidatorFn = (groupe): ValidationErrors | null => {
 
 @Component({
   selector: 'app-produits',
-  imports: [DecimalPipe, RouterLink, ReactiveFormsModule, Pagination],
+  imports: [DecimalPipe, RouterLink, ReactiveFormsModule, Pagination, BoutonFavori],
   templateUrl: './produits.html',
   styleUrl: './produits.css',
 })
