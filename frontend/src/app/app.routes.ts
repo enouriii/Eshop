@@ -13,6 +13,9 @@ import { ProduitDetail } from './features/produit-detail/produit-detail';
 import { Checkout } from './features/checkout/checkout';
 import { Confirmation } from './features/confirmation/confirmation';
 import { Paiement } from './features/paiement/paiement';
+import { Commandes } from './features/client/commandes/commandes';
+import { CommandeDetail } from './features/client/commande-detail/commande-detail';
+import { Adresses } from './features/client/adresses/adresses';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -31,5 +34,8 @@ export const routes: Routes = [
   { path: 'checkout', component: Checkout, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'confirmation/:id', component: Confirmation, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'paiement/:id', component: Paiement, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'mes-commandes', component: Commandes, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'mes-commandes/:id', component: CommandeDetail, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'mes-adresses', component: Adresses, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: '**', redirectTo: '' },
 ];

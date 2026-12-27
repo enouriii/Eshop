@@ -43,10 +43,10 @@
       <div class="col-md-5">
         <h2 class="h5">Récapitulatif</h2>
         <ul class="list-group mb-3">
-          @for (l of panier.lignes(); track l.produitId) {
+          @for (l of panier.lignes(); track l.produit.id) {
             <li class="list-group-item d-flex justify-content-between">
-              <span>{{ l.quantite }} × {{ l.nom }}</span>
-              <span>{{ l.prix * l.quantite | number: '1.2-2' }} TND</span>
+              <span>{{ l.quantite }} × {{ l.produit.nom }}</span>
+              <span>{{ l.produit.prix * l.quantite | number: '1.2-2' }} TND</span>
             </li>
           }
           <li class="list-group-item d-flex justify-content-between fw-bold">

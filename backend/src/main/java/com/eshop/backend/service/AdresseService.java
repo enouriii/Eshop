@@ -41,6 +41,20 @@ public class AdresseService {
         return AdresseDto.de(adresseRepository.save(adresse));
     }
 
+    // Modifier = archiver puis recréer : les anciennes commandes gardent leur adresse
+    @Transactional
+    public AdresseDto modifier(Long id, String email, AdresseRequest requete) {
+        supprimer(id, email);
+        return creer(email, requete);
+    }
+
+    @Transactional
+    public void supprimer(Long id, String email) {
+        Adresse adresse = adresseRepository.findByIdAndUtilisateurId(id, client(email).getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Adresse introuvable"));
+        adresse.setActif(false);
+    }
+
     private Utilisateur client(String email) {
         return utilisateurRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Compte introuvable"));

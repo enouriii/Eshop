@@ -86,7 +86,7 @@ export class Checkout {
   }
 
   private commander(adresseId: number): void {
-    const lignes = this.panier.lignes().map(({ produitId, quantite }) => ({ produitId, quantite }));
+    const lignes = this.panier.lignes().map((l) => ({ produitId: l.produit.id, quantite: l.quantite }));
     this.http.post<{ id: number }>(`${API_URL}/commandes`, { adresseId, lignes }).subscribe({
       next: (commande) => {
         this.panier.vider();

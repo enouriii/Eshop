@@ -24,4 +24,12 @@ export class AdresseService {
   creer(saisie: AdresseSaisie) {
     return this.http.post<Adresse>(`${API_URL}/adresses`, saisie);
   }
+
+  modifier(id: number, saisie: AdresseSaisie) {
+    return this.http.put<Adresse>(`${API_URL}/adresses/${id}`, saisie);
+  }
+
+  supprimer(id: number) {
+    return this.http.delete<void>(`${API_URL}/adresses/${id}`);
+  }
 }

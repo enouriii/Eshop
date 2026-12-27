@@ -34,4 +34,16 @@ public class AdresseController {
                             @AuthenticationPrincipal UserDetails utilisateur) {
         return adresseService.creer(utilisateur.getUsername(), requete);
     }
+
+    @PutMapping("/{id}")
+    public AdresseDto modifier(@PathVariable Long id, @Valid @RequestBody AdresseRequest requete,
+                               @AuthenticationPrincipal UserDetails utilisateur) {
+        return adresseService.modifier(id, utilisateur.getUsername(), requete);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long id, @AuthenticationPrincipal UserDetails utilisateur) {
+        adresseService.supprimer(id, utilisateur.getUsername());
+    }
 }
