@@ -9,7 +9,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
       <h1 class="h3">Commande enregistrée</h1>
       <p>Votre numéro de commande est le <strong>{{ numero }}</strong>.</p>
       <p>Statut : en attente de paiement.</p>
-      <a routerLink="/produits" class="btn btn-primary">Continuer mes achats</a>
+      <a [routerLink]="['/paiement', numero]" class="btn btn-primary">Payer maintenant</a>
     </div>
   `,
 })

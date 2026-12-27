@@ -12,6 +12,7 @@ import { Produits } from './features/produits/produits';
 import { ProduitDetail } from './features/produit-detail/produit-detail';
 import { Checkout } from './features/checkout/checkout';
 import { Confirmation } from './features/confirmation/confirmation';
+import { Paiement } from './features/paiement/paiement';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -29,5 +30,6 @@ export const routes: Routes = [
   { path: 'acces-refuse', component: AccesRefuse, title: 'Accès refusé · eShop' },
   { path: 'checkout', component: Checkout, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'confirmation/:id', component: Confirmation, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'paiement/:id', component: Paiement, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: '**', redirectTo: '' },
 ];
