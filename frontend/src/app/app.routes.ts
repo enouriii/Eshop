@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { roleGuard } from './core/guards/auth.guard';
+import { authGuard, roleGuard } from './core/guards/auth.guard';
 import { AdminAccueil } from './features/admin/admin-accueil/admin-accueil';
 import { Connexion } from './features/auth/connexion/connexion';
 import { Inscription } from './features/auth/inscription/inscription';
@@ -10,6 +10,8 @@ import { LivreurAccueil } from './features/livreur/livreur-accueil/livreur-accue
 import { Panier } from './features/panier/panier';
 import { Produits } from './features/produits/produits';
 import { ProduitDetail } from './features/produit-detail/produit-detail';
+import { Checkout } from './features/checkout/checkout';
+import { Confirmation } from './features/confirmation/confirmation';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -25,5 +27,7 @@ export const routes: Routes = [
   { path: 'livreur', component: LivreurAccueil, canActivate: [roleGuard('LIVREUR')], title: 'Mes livraisons · eShop' },
 
   { path: 'acces-refuse', component: AccesRefuse, title: 'Accès refusé · eShop' },
+  { path: 'checkout', component: Checkout, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'confirmation/:id', component: Confirmation, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: '**', redirectTo: '' },
 ];

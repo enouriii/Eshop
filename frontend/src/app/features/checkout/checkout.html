@@ -1,0 +1,68 @@
+<div class="container py-4">
+  <h1 class="h3 mb-4">Valider ma commande</h1>
+
+  @if (panier.lignes().length === 0) {
+    <p>Votre panier est vide.</p>
+    <a routerLink="/produits" class="btn btn-primary">Voir le catalogue</a>
+  } @else if (chargement()) {
+    <p>Chargement...</p>
+  } @else if (erreurChargement()) {
+    <div class="alert alert-danger">Impossible de charger vos adresses.</div>
+    <button type="button" class="btn btn-outline-primary" (click)="charger()">Réessayer</button>
+  } @else {
+    <div class="row g-4">
+      <div class="col-md-7">
+        <h2 class="h5">Adresse de livraison</h2>
+        @for (a of adresses(); track a.id) {
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="adresse" id="a{{ a.id }}"
+                   [checked]="choix() === a.id" (change)="choix.set(a.id)" />
+            <label class="form-check-label" for="a{{ a.id }}">{{ a.rue }}, {{ a.codePostal }} {{ a.ville }}, {{ a.pays }}</label>
+          </div>
+        }
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="radio" name="adresse" id="nouvelle"
+                 [checked]="choix() === null" (change)="choix.set(null)" />
+          <label class="form-check-label" for="nouvelle">Nouvelle adresse</label>
+        </div>
+
+        @if (choix() === null) {
+          <div [formGroup]="formulaire">
+            @for (champ of champs; track champ.nom) {
+              <div class="mb-2">
+                <label class="form-label" [for]="champ.nom">{{ champ.libelle }}</label>
+                <input class="form-control" [id]="champ.nom" [formControlName]="champ.nom"
+                       [class.is-invalid]="formulaire.controls[champ.nom].touched && formulaire.controls[champ.nom].invalid" />
+                <div class="invalid-feedback">Champ obligatoire ou trop long.</div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="col-md-5">
+        <h2 class="h5">Récapitulatif</h2>
+        <ul class="list-group mb-3">
+          @for (l of panier.lignes(); track l.produitId) {
+            <li class="list-group-item d-flex justify-content-between">
+              <span>{{ l.quantite }} × {{ l.nom }}</span>
+              <span>{{ l.prix * l.quantite | number: '1.2-2' }} TND</span>
+            </li>
+          }
+          <li class="list-group-item d-flex justify-content-between fw-bold">
+            <span>Total estimé</span><span>{{ panier.total() | number: '1.2-2' }} TND</span>
+          </li>
+        </ul>
+        @if (erreur()) {
+          <div class="alert alert-danger">
+            {{ erreur() }}
+            @for (d of details(); track d) { <div>{{ d }}</div> }
+          </div>
+        }
+        <button type="button" class="btn btn-primary w-100" [disabled]="envoi()" (click)="confirmer()">
+          {{ envoi() ? 'Envoi...' : 'Confirmer la commande' }}
+        </button>
+      </div>
+    </div>
+  }
+</div>
