@@ -3,16 +3,17 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { API_URL } from '../../../core/config/api.config';
+import { StatutPipe } from '../../../shared/statut.pipe';
 
 @Component({
   selector: 'app-commande-detail',
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, DecimalPipe, StatutPipe],
   template: `
     <div class="container py-4">
       <a routerLink="/mes-commandes">Retour</a>
       @if (erreur()) { <div class="alert alert-danger">{{ erreur() }}</div> }
       @if (commande(); as c) {
-        <h1 class="h3">Commande {{ c.id }} : {{ c.statut }}</h1>
+        <h1 class="h3">Commande {{ c.id }} : {{ c.statut | statut }}</h1>
         <p>{{ c.adresse.rue }}, {{ c.adresse.codePostal }} {{ c.adresse.ville }}, {{ c.adresse.pays }}</p>
         <ul class="list-group mb-3">
           @for (l of c.lignes; track l.id) {

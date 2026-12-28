@@ -3,10 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { API_URL } from '../../../core/config/api.config';
+import { StatutPipe } from '../../../shared/statut.pipe';
 
 @Component({
   selector: 'app-commandes',
-  imports: [RouterLink, DatePipe, DecimalPipe],
+  imports: [RouterLink, DatePipe, DecimalPipe, StatutPipe],
   template: `
     <div class="container py-4">
       <h1 class="h3">Mes commandes</h1>
@@ -15,7 +16,7 @@ import { API_URL } from '../../../core/config/api.config';
       <div class="list-group my-3">
         @for (c of donnees()?.contenu; track c.id) {
           <a class="list-group-item list-group-item-action" [routerLink]="['/mes-commandes', c.id]">
-            Commande {{ c.id }} · {{ c.dateCommande | date: 'dd/MM/yyyy HH:mm' }} · {{ c.statut }} · {{ c.total | number: '1.2-2' }} TND
+            Commande {{ c.id }} · {{ c.dateCommande | date: 'dd/MM/yyyy HH:mm' }} · {{ c.statut | statut }} · {{ c.total | number: '1.2-2' }} TND
           </a>
         } @empty {
           @if (donnees()) { <p>Aucune commande.</p> }

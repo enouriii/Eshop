@@ -6,7 +6,6 @@ import { Inscription } from './features/auth/inscription/inscription';
 import { MesCommandes } from './features/client/mes-commandes/mes-commandes';
 import { AccesRefuse } from './features/erreurs/acces-refuse/acces-refuse';
 import { Home } from './features/home/home';
-import { LivreurAccueil } from './features/livreur/livreur-accueil/livreur-accueil';
 import { Panier } from './features/panier/panier';
 import { Produits } from './features/produits/produits';
 import { ProduitDetail } from './features/produit-detail/produit-detail';
@@ -17,6 +16,7 @@ import { Commandes } from './features/client/commandes/commandes';
 import { CommandeDetail } from './features/client/commande-detail/commande-detail';
 import { Adresses } from './features/client/adresses/adresses';
 import { Favoris } from './features/client/favoris/favoris';
+import { Livraisons } from './features/livreur/livraisons/livraisons';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -29,8 +29,6 @@ export const routes: Routes = [
   // Espaces protégés
   { path: 'mes-commandes', component: MesCommandes, canActivate: [roleGuard('CLIENT')], title: 'Mes commandes · eShop' },
   { path: 'admin', component: AdminAccueil, canActivate: [roleGuard('ADMIN')], title: 'Administration · eShop' },
-  { path: 'livreur', component: LivreurAccueil, canActivate: [roleGuard('LIVREUR')], title: 'Mes livraisons · eShop' },
-
   { path: 'acces-refuse', component: AccesRefuse, title: 'Accès refusé · eShop' },
   { path: 'checkout', component: Checkout, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'confirmation/:id', component: Confirmation, canActivate: [authGuard, roleGuard('CLIENT')] },
@@ -39,5 +37,6 @@ export const routes: Routes = [
   { path: 'mes-commandes/:id', component: CommandeDetail, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'mes-adresses', component: Adresses, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'mes-favoris', component: Favoris, canActivate: [authGuard, roleGuard('CLIENT')] },
+  { path: 'livreur', component: Livraisons, canActivate: [authGuard, roleGuard('LIVREUR')] },
   { path: '**', redirectTo: '' },
 ];
