@@ -43,6 +43,13 @@ public class AdminProduitService {
         return true;
     }
 
+    @Transactional
+    public void modifierStock(Long id, int stock) {
+        if (repository.changerStock(id, stock) == 0) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Produit introuvable");
+        }
+    }
+
     private Produit charger(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Produit introuvable"));

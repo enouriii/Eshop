@@ -19,6 +19,7 @@ import { Livraisons } from './features/livreur/livraisons/livraisons';
 import { AdminLayout } from './features/admin/layout/admin-layout';
 import { AdminProduits } from './features/admin/produits/admin-produits';
 import { ProduitForm } from './features/admin/produit-form/produit-form';
+import { AdminCategories } from './features/admin/categories/admin-categories';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -34,6 +35,7 @@ export const routes: Routes = [
   { path: 'admin/produits', component: AdminProduits, canActivate: [roleGuard('ADMIN')], title: 'Gestion des produits · eShop' },
   { path: 'admin/produits/new', component: ProduitForm, canActivate: [roleGuard('ADMIN')], title: 'Nouveau produit · eShop' },
   { path: 'admin/produits/:id', component: ProduitForm, canActivate: [roleGuard('ADMIN')], title: 'Modifier produit · eShop' },
+  { path: 'admin/categories', component: AdminCategories, canActivate: [roleGuard('ADMIN')], title: 'Gestion des catégories · eShop' },
   { path: 'acces-refuse', component: AccesRefuse, title: 'Accès refusé · eShop' },
   { path: 'checkout', component: Checkout, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'confirmation/:id', component: Confirmation, canActivate: [authGuard, roleGuard('CLIENT')] },

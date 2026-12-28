@@ -13,6 +13,10 @@ import { API_URL } from '../../../core/config/api.config';
     <form [formGroup]="formulaire" (ngSubmit)="enregistrer()" style="max-width: 560px">
       <label class="form-label" for="nom">Nom</label>
       <input id="nom" class="form-control mb-2" formControlName="nom" />
+      @if (id) {
+        <label class="form-label" for="id">ID</label>
+        <input id="id" class="form-control mb-2" [value]="id" readonly />
+      }
       <label class="form-label" for="description">Description</label>
       <textarea id="description" class="form-control mb-2" formControlName="description"></textarea>
       <label class="form-label" for="prix">Prix (TND)</label>
