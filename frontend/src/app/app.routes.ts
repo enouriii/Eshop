@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { authGuard, roleGuard } from './core/guards/auth.guard';
-import { AdminAccueil } from './features/admin/admin-accueil/admin-accueil';
 import { Connexion } from './features/auth/connexion/connexion';
 import { Inscription } from './features/auth/inscription/inscription';
 import { MesCommandes } from './features/client/mes-commandes/mes-commandes';
@@ -17,6 +16,9 @@ import { CommandeDetail } from './features/client/commande-detail/commande-detai
 import { Adresses } from './features/client/adresses/adresses';
 import { Favoris } from './features/client/favoris/favoris';
 import { Livraisons } from './features/livreur/livraisons/livraisons';
+import { AdminLayout } from './features/admin/layout/admin-layout';
+import { AdminProduits } from './features/admin/produits/admin-produits';
+import { ProduitForm } from './features/admin/produit-form/produit-form';
 
 export const routes: Routes = [
   { path: '', component: Home, title: 'Accueil · eShop' },
@@ -28,7 +30,10 @@ export const routes: Routes = [
 
   // Espaces protégés
   { path: 'mes-commandes', component: MesCommandes, canActivate: [roleGuard('CLIENT')], title: 'Mes commandes · eShop' },
-  { path: 'admin', component: AdminAccueil, canActivate: [roleGuard('ADMIN')], title: 'Administration · eShop' },
+  { path: 'admin', component: AdminLayout, canActivate: [roleGuard('ADMIN')], title: 'Administration · eShop' },
+  { path: 'admin/produits', component: AdminProduits, canActivate: [roleGuard('ADMIN')], title: 'Gestion des produits · eShop' },
+  { path: 'admin/produits/new', component: ProduitForm, canActivate: [roleGuard('ADMIN')], title: 'Nouveau produit · eShop' },
+  { path: 'admin/produits/:id', component: ProduitForm, canActivate: [roleGuard('ADMIN')], title: 'Modifier produit · eShop' },
   { path: 'acces-refuse', component: AccesRefuse, title: 'Accès refusé · eShop' },
   { path: 'checkout', component: Checkout, canActivate: [authGuard, roleGuard('CLIENT')] },
   { path: 'confirmation/:id', component: Confirmation, canActivate: [authGuard, roleGuard('CLIENT')] },
