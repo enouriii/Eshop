@@ -37,6 +37,11 @@ public class Livraison {
         this.dateAffectation = LocalDateTime.now();
     }
 
+    public void reaffecter(Utilisateur nouveau) {
+        livreur = nouveau;
+        dateAffectation = LocalDateTime.now();
+    }
+
     public void expedier() {
         statut = StatutLivraison.EXPEDIEE;
         dateExpedition = LocalDateTime.now();
@@ -49,6 +54,7 @@ public class Livraison {
 
     public Long getId() { return id; }
     public Commande getCommande() { return commande; }
+    public Utilisateur getLivreur() { return livreur; }
     public StatutLivraison getStatut() { return statut; }
     public LocalDateTime getDateAffectation() { return dateAffectation; }
     public LocalDateTime getDateExpedition() { return dateExpedition; }
