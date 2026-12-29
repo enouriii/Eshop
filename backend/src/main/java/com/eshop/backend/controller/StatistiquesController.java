@@ -20,6 +20,11 @@ public class StatistiquesController {
         this.service = service;
     }
 
+    @GetMapping("/totaux")
+    public Map<String, Long> totaux() {
+        return service.totaux();
+    }
+
     @GetMapping("/chiffre-affaires")
     public List<StatistiquesRepository.Mois> chiffreAffaires() {
         return service.chiffreAffaires();

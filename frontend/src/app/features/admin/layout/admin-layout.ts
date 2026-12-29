@@ -11,7 +11,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
         <li class="nav-item"><a class="nav-link" routerLink="/admin/produits" routerLinkActive="active">Produits</a></li>
         <li class="nav-item"><a class="nav-link" routerLink="/admin/categories" routerLinkActive="active">Catégories</a></li>
       </ul>
-      <p><a routerLink="/admin/commandes">Gérer les commandes</a> · <a routerLink="/admin/utilisateurs">Gérer les comptes</a></p>
+      <p><a routerLink="/admin/commandes">Gérer les commandes</a> · <a routerLink="/admin/utilisateurs">Gérer les comptes</a> · <a routerLink="/admin/dashboard">Tableau de bord</a></p>
       <router-outlet />
     </div>
   `,

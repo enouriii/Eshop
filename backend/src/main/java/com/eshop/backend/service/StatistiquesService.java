@@ -1,5 +1,6 @@
 package com.eshop.backend.service;
 
+import com.eshop.backend.entity.Role;
 import com.eshop.backend.entity.StatutCommande;
 import com.eshop.backend.repository.StatistiquesRepository;
 import org.springframework.data.domain.PageRequest;
@@ -22,6 +23,11 @@ public class StatistiquesService {
 
     public StatistiquesService(StatistiquesRepository repository) {
         this.repository = repository;
+    }
+
+    public Map<String, Long> totaux() {
+        return Map.of("clients", repository.compterUtilisateurs(Role.CLIENT),
+                "produits", repository.compterProduitsActifs());
     }
 
     public List<StatistiquesRepository.Mois> chiffreAffaires() {

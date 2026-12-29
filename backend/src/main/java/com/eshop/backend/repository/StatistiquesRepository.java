@@ -1,6 +1,7 @@
 package com.eshop.backend.repository;
 
 import com.eshop.backend.entity.Commande;
+import com.eshop.backend.entity.Role;
 import com.eshop.backend.entity.StatutCommande;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
@@ -28,6 +29,12 @@ public interface StatistiquesRepository extends Repository<Commande, Long> {
         StatutCommande getStatut();
         Long getNombre();
     }
+
+    @Query("select count(u) from Utilisateur u where u.role = :role")
+    long compterUtilisateurs(@Param("role") Role role);
+
+    @Query("select count(p) from Produit p where p.actif = true")
+    long compterProduitsActifs();
 
     @Query("select year(c.dateCommande) as annee, month(c.dateCommande) as mois, sum(c.total) as total "
             + "from Commande c where c.statut in :statuts "
